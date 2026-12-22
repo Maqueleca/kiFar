@@ -1,0 +1,273 @@
+.nova-landing {
+  --nova-bg: #f5fbf9;
+  --nova-ink: #03362a;
+  --nova-muted: rgba(3, 54, 42, 0.58);
+  --nova-line: #dcebe6;
+  --nova-blue: #00c49f;
+  background: linear-gradient(180deg, #f5fbf9 0%, #e8f4f0 55%, #d4e9e2 100%);
+  color: var(--nova-ink);
+  font-family: "General Sans", var(--font-inter), Inter, sans-serif;
+}
+
+.nova-landing,
+.nova-landing * {
+  scroll-behavior: smooth;
+}
+
+.nova-landing section[id] {
+  scroll-margin-top: 96px;
+}
+
+.nova-landing :is(a, button) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nova-landing :is(a, button):focus-visible {
+  outline: 3px solid rgba(20, 184, 166, 0.5);
+  outline-offset: 4px;
+}
+
+.nova-landing a {
+  transition: color 180ms ease, opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.nova-landing a[class*="rounded-full"]:hover {
+  transform: translateY(-2px);
+}
+
+.nova-menu-layer {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+}
+
+.nova-menu-backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 72px 0 0;
+  width: 100%;
+  border: 0;
+  background: rgba(3, 54, 42, 0.15);
+  backdrop-filter: blur(2px);
+  cursor: default;
+}
+
+.nova-mega-menu {
+  position: fixed;
+  z-index: 1;
+  top: 72px;
+  left: 0;
+  width: 100%;
+  background: rgba(245, 251, 249, 0.98);
+  border-bottom: 1px solid rgba(3, 54, 42, 0.1);
+  box-shadow: 0 22px 40px -30px rgba(3, 54, 42, 0.42);
+  will-change: opacity, transform;
+}
+
+.nova-mono {
+  font-family: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+}
+
+.nova-eyebrow {
+  margin-bottom: 0.75rem;
+  color: rgba(3, 54, 42, 0.55);
+  font-family: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nova-value-strip {
+  overflow: hidden;
+  border: 1px solid rgba(3, 54, 42, 0.1);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 16px 36px -32px rgba(3, 54, 42, 0.5);
+}
+
+.nova-benefit-card {
+  position: relative;
+  display: flex;
+  min-height: 248px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(3, 54, 42, 0.08);
+  border-radius: 2rem;
+  padding: 1.75rem;
+  box-shadow: 0 20px 40px -36px rgba(3, 54, 42, 0.36);
+}
+
+.nova-benefit-card:first-child {
+  min-height: 280px;
+}
+
+.nova-benefit-mint { background: linear-gradient(125deg, #d4f7ed, #f7fffc 66%); }
+.nova-benefit-sage { background: linear-gradient(135deg, #edf5f2, #dbece6); }
+.nova-benefit-cream { background: linear-gradient(135deg, #fffdfa, #f4eee6); }
+.nova-benefit-dark { background: linear-gradient(145deg, #063e32, #012a22); color: white; }
+
+.nova-benefit-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  place-items: center;
+  border: 1px solid rgba(3, 54, 42, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.nova-benefit-dark .nova-benefit-icon {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
+  color: #99f6e4;
+}
+
+.nova-benefit-orb {
+  position: absolute;
+  right: -3rem;
+  bottom: -7rem;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, rgba(20, 184, 166, 0.62), rgba(20, 184, 166, 0.06) 58%, transparent 60%);
+  filter: blur(2px);
+}
+
+.nova-trust-panel,
+.nova-final-cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: radial-gradient(circle at 95% 4%, rgba(20, 184, 166, 0.28), transparent 30%), linear-gradient(135deg, #063e32, #01281f);
+  color: white;
+}
+
+.nova-trust-panel {
+  padding: clamp(2rem, 6vw, 4.5rem);
+}
+
+.nova-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.875rem;
+}
+
+.nova-trust-item span { color: #99f6e4; }
+
+.nova-faq-list {
+  border-top: 1px solid rgba(3, 54, 42, 0.12);
+}
+
+.nova-faq-item {
+  border-bottom: 1px solid rgba(3, 54, 42, 0.12);
+}
+
+.nova-faq-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  color: var(--nova-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.nova-faq-trigger svg {
+  flex: none;
+  transition: transform 180ms ease;
+}
+
+.nova-faq-item.is-open .nova-faq-trigger svg { color: #0f766e; }
+
+.nova-faq-answer {
+  max-width: 42rem;
+  padding: 0 2.5rem 1.4rem 0;
+  color: rgba(3, 54, 42, 0.62);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.nova-final-cta {
+  padding: clamp(2.75rem, 8vw, 5.5rem) clamp(1.5rem, 6vw, 4rem);
+}
+
+.nova-final-cta::before,
+.nova-final-cta::after {
+  position: absolute;
+  width: 17rem;
+  height: 17rem;
+  border: 1px solid rgba(153, 246, 228, 0.2);
+  border-radius: 50%;
+  content: "";
+}
+
+.nova-final-cta::before { top: -11rem; left: -5rem; }
+.nova-final-cta::after { right: -6rem; bottom: -12rem; }
+
+.nova-blend {
+  mix-blend-mode: multiply;
+  filter: hue-rotate(95deg) saturate(0.85);
+}
+
+@keyframes nova-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.nova-marquee-track {
+  animation: nova-marquee 28s linear infinite;
+}
+
+@keyframes nova-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.nova-float {
+  animation: nova-float 5.5s ease-in-out infinite;
+}
+
+.nova-float-slow {
+  animation: nova-float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nova-landing *,
+  .nova-landing *::before,
+  .nova-landing *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .nova-benefit-card,
+  .nova-benefit-card:first-child { min-height: 225px; }
+
+  .nova-faq-trigger { font-size: 0.94rem; }
+}

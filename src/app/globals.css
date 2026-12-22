@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 160 20% 96%;
+    --foreground: 165 40% 12%;
+    --primary: 168 85% 11%;
+    --primary-foreground: 0 0% 100%;
+  }
+
+  body {
+    @apply bg-[#e8f4f0] text-neutral-900 antialiased selection:bg-mint-500 selection:text-white min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background: linear-gradient(180deg, #d4ddea 0%, #d5e2e7 42%, #c5ebe8 70%, #a9e2e1 100%);
+    background-attachment: fixed;
+  }
+}
+
+/* Glassmorphism Design Tokens */
+.glass-card {
+  background: linear-gradient(145deg, rgba(249, 254, 254, 0.76), rgba(232, 248, 247, 0.64));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 30px -18px rgba(32, 82, 85, 0.16);
+}
+
+.glass-card-hover {
+  transition: all 0.2s ease-in-out;
+}
+.glass-card-hover:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(234, 250, 249, 0.74));
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 34px -18px rgba(32, 82, 85, 0.2);
+}
+
+.glass-sidebar {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-right: none;
+}
+
+.glass-header {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+}
+
+.glass-pill {
+  background-color: rgba(248, 253, 253, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.glass-input {
+  background-color: rgba(247, 253, 253, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+.glass-input:focus {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(3, 54, 42, 0.3);
+}
+
+/* Additional transparency utilities */
+.glass-transparent {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+}
+
+.glass-subtle {
+  background-color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Shared light surfaces for every pharmacy and administration workflow. */
+.app-shell :is(.bg-white, .bg-slate-50, .bg-slate-100) {
+  background-color: rgba(248, 253, 253, 0.66) !important;
+  border-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.app-shell :is(.bg-indigo-50, .bg-blue-50, .bg-teal-50) {
+  background-color: rgba(230, 247, 244, 0.68) !important;
+  border-color: rgba(194, 231, 222, 0.8) !important;
+}
+
+.app-shell :is(.bg-indigo-600, .bg-indigo-700, .bg-teal-600, .bg-teal-700) {
+  background-color: #03362a !important;
+}
+
+.app-shell :is(.hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover, .hover\:bg-slate-200:hover) {
+  background-color: rgba(224, 244, 240, 0.78) !important;
+}
+
+.app-shell :is(.border-slate-100, .border-slate-200, .border-slate-300) {
+  border-color: rgba(206, 229, 224, 0.86) !important;
+}
+
+.app-shell :is(.text-slate-900, .text-slate-800) { color: #03362a !important; }
+.app-shell :is(.text-slate-700, .text-slate-600) { color: #48655e !important; }
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 140, 130, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 140, 130, 0.45);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.2s ease-out forwards;
+}
+
+.auth-split {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.auth-split__form {
+  height: 100%;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.auth-split__visual {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .auth-split__form,
+  .auth-split__visual {
+    transition:
+      left 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      right 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .auth-split__form {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 58%;
+  }
+
+  .auth-split__visual {
+    display: block;
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 42%;
+    right: 10px;
+    overflow: hidden;
+    border-radius: 2rem;
+    box-shadow: 0 12px 30px -4px rgba(3, 54, 42, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+  }
+
+  .auth-split--reversed .auth-split__form {
+    left: 58%;
+    right: 0;
+  }
+
+  .auth-split--reversed .auth-split__visual {
+    left: 10px;
+    right: 42%;
+  }
+}
